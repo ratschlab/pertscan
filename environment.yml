@@ -1,0 +1,22 @@
+# A conda environment with the versions pertscan was tested with.
+#
+#     conda env create -f environment.yml
+#     conda activate pertscan
+#
+# numpy is pinned on purpose. The simulator reproduces a seed exactly only within one numpy version
+# (see "Reproducibility" in the README).
+name: pertscan
+channels: [conda-forge]
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - numpy==1.26.4
+      - pandas==2.2.3
+      - scipy==1.15.2
+      - anndata==0.11.3
+      - scanpy==1.11.5
+      - joblib==1.5.3
+      - pyyaml==6.0.3
+      - h5py==3.9.0
+      - -e .[dev]
