@@ -11,8 +11,8 @@ authors:
     given-names: Florian
 version: 0.1.0
 license: MIT
-repository-code: "https://github.com/ratschlab/pertscan-release"
-url: "https://github.com/ratschlab/pertscan-release"
+repository-code: "https://github.com/ratschlab/pertscan"
+url: "https://github.com/ratschlab/pertscan"
 keywords:
   - single-cell
   - perturbation

@@ -36,8 +36,8 @@ distance against a label-permutation null into a z-score and a permutation q-val
 pertscan needs Python 3.10 or later and no GPU.
 
 ```bash
-git clone https://github.com/ratschlab/pertscan-release.git
-cd pertscan-release
+git clone https://github.com/ratschlab/pertscan.git
+cd pertscan
 pip install -e .            # the pertscan command and Python package
 pip install -e ".[dev]"     # also pytest, to run the tests
 ```

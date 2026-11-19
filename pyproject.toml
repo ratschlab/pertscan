@@ -35,9 +35,9 @@ dependencies = [
 dev = ["pytest>=7.0"]
 
 [project.urls]
-Homepage = "https://github.com/ratschlab/pertscan-release"
-Repository = "https://github.com/ratschlab/pertscan-release"
-Issues = "https://github.com/ratschlab/pertscan-release/issues"
+Homepage = "https://github.com/ratschlab/pertscan"
+Repository = "https://github.com/ratschlab/pertscan"
+Issues = "https://github.com/ratschlab/pertscan/issues"
 
 [project.scripts]
 pertscan = "pertscan.cli:main"
