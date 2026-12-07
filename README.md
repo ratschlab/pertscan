@@ -260,7 +260,7 @@ and `qval_l2_m<n>_sam`, and one file `pval_df_<level>__l2_m<n>.tsv` per level.
 
 When a perturbation depletes its own transcript (CRISPRi directly, CRISPR knockout through
 nonsense-mediated decay), that gene has one of the largest `|d_j|` and is almost always selected.
-Part of the distance then measures that the guide worked, rather than a downstream effect.
+That gene's share of the distance then measures only that the guide worked.
 `--exclude-target-gene` removes each perturbation's own gene from its candidate genes. It matches
 the perturbation label exactly against `var_names`, so a label that names no gene (a non-targeting
 control, a guide-level label such as `GENE-1`) removes nothing. The log reports how many
@@ -309,11 +309,10 @@ separately, each with its own q-values. Strata only restrict which labels can sw
 
 ## Simulating screens with known truth
 
-On real data you cannot check whether a reported false discovery rate is the real one, because
-you do not know which perturbations have an effect. `pertscan.simulate` plants effects with
-exact ground truth into a pool of real control cells. Cells are assigned to arms at random, so
-every gene is null unless an effect is planted. Effects are planted by binomial thinning of raw
-counts before any normalization, so they pass through normalization as a real effect would.
+`pertscan.simulate` plants effects with exact ground truth into a pool of real control cells.
+Cells are assigned to arms at random, so every gene is null unless an effect is planted. Effects
+are planted by binomial thinning of raw counts before any normalization, so they pass through
+normalization as a real effect would.
 
 ```python
 from pertscan import run_permutation_test
@@ -344,8 +343,8 @@ shows how that file was made. The notebook needs Jupyter, which pertscan does no
 
 ## Running on a cluster
 
-pertscan runs in one process that uses all the CPUs it is given, so a single job is enough.
-Submit it rather than running on a login node. A SLURM example:
+pertscan runs in one process that uses all the CPUs it is given, so a single job on a compute
+node is enough. A SLURM example:
 
 ```bash
 #!/bin/bash
