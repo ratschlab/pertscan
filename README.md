@@ -1,9 +1,26 @@
 # pertscan
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
+![bioRxiv](https://img.shields.io/badge/bioRxiv-coming%20soon-b31b1b.svg)
+
+**Authors**: Florian Hugi, Julius von Kügelgen, Yannik Collenberg, Antoine Argante,
+Randall J. Platt, Gunnar Rätsch and Tanmay Tanna
+
 pertscan finds the perturbations in a single-cell perturbation screen that change the
 transcriptome. For each perturbation in each cell type, it measures how far the perturbed cells
 are from the control cells on the perturbation's most responsive genes. It then calibrates that
 distance against a label-permutation null into a z-score and a permutation q-value.
+
+![The pertscan procedure](docs/pertscan_schematic.png)
+
+*The pertscan procedure (Fig. 1a of the paper). For each perturbation k, the top m genes by a
+regularized Welch statistic form the gene set F_k, on which pertscan measures the ℓ2 distance Δ_k
+between the means of the guide-labeled and the control cells. Permuting the guide and control
+labels, with the genes selected anew in every permutation, gives the null. Each perturbation's
+null turns Δ_k into a z-score, and an FDR calibration over the nulls pooled within each cell type,
+as in significance analysis of microarrays (SAM), gives the q-value that labels the perturbation
+as effect detected (ED) or not detected (ND).*
 
 ## Contents
 
@@ -83,21 +100,21 @@ A perturbation is called detected in a cell type when its q-value (`qval_l2_sam`
 
 | term | meaning |
 |---|---|
-| partition level | a group of cells analysed on its own, usually a cell type. The partition column holds it. |
+| partition level | a group of cells analyzed on its own, usually a cell type. The partition column holds it. |
 | perturbation | a label of the perturbation column, usually the gene the cell's guide targets |
 | control | the label that marks control cells, for example non-targeting guides |
 | pair | one perturbation within one partition level, the unit pertscan tests |
 | feature set | the N genes that respond most strongly to a perturbation, chosen per pair |
 | distance Δ | the L2 distance between the mean expression of perturbed and control cells over the feature set |
-| z-score | Δ standardised against its permutation null |
+| z-score | Δ standardized against its permutation null |
 | q-value | the permutation false discovery rate at which the pair is called |
 
 ### The test
 
-Each partition level is analysed on its own, in four steps.
+Each partition level is analyzed on its own, in four steps.
 
 1. **Feature selection.** For perturbation k, every gene j gets the moderated statistic
-   `d_j = (mean_j(k) − mean_j(control)) / (SE_j + ε)` on log-normalised expression. `SE_j` is the
+   `d_j = (mean_j(k) − mean_j(control)) / (SE_j + ε)` on log-normalized expression. `SE_j` is the
    standard error of the difference in means and `ε` a small constant, by default the 5th
    percentile of the `SE_j` over genes. The N genes with the largest `|d_j|` form the feature set.
 2. **Distance.** `Δ_k` is the L2 distance between the perturbed and the control mean expression
@@ -119,8 +136,8 @@ Tibshirani (PNAS 100:9440, 2003).
 
 One `.h5ad` file whose `.obs` has a partition column (usually the cell type) and a perturbation
 column, plus a label in the perturbation column that marks control cells. `.X` holds raw counts
-or log-normalised expression. Raw counts are normalised to 10,000 counts per cell and
-log-transformed (`log1p`). For log-normalised data, pass `--already-normalized` so that `.X` is
+or log-normalized expression. Raw counts are normalized to 10,000 counts per cell and
+log-transformed (`log1p`). For log-normalized data, pass `--already-normalized` so that `.X` is
 used as it is. `pertscan init` guesses which case applies and writes its guess into the config, so
 check it.
 
@@ -138,12 +155,12 @@ to `--config` override the file, and each override is printed.
 | command line | config | Python | default | meaning |
 |---|---|---|---|---|
 | `--h5ad` | `data.h5ad` | `adata` | required | the input file (in Python, a path or an AnnData) |
-| `--partition-column` | `columns.cell_type` | `partition_column` | required | the column whose levels are analysed separately (`--cell-type-column` and `cell_type_column` are accepted too) |
+| `--partition-column` | `columns.cell_type` | `partition_column` | required | the column whose levels are analyzed separately (`--cell-type-column` and `cell_type_column` are accepted too) |
 | `--perturbation-column` | `columns.perturbation` | `perturbation_column` | required | the column with the perturbation labels |
 | `--control` | `columns.control` | `control_condition` | required | the label of control cells |
 | `--cell-types` | `cell_types` | `cell_types` | all | the partition levels to test |
 | `--perturbations` | `perturbations` | `perturbations` | all | test only these perturbations. The others are removed before anything is computed, so this changes the null and the q-values. To report a subset of a full run, filter its output instead. |
-| `--already-normalized` | `data.already_normalized` | `already_normalized` | off | use `.X` as it is, without normalising |
+| `--already-normalized` | `data.already_normalized` | `already_normalized` | off | use `.X` as it is, without normalizing |
 
 ### Cell filters
 
@@ -168,7 +185,7 @@ The control is exempt from both filters.
 
 | command line | config | Python | default | meaning |
 |---|---|---|---|---|
-| `--n-reps` | `params.n_reps` | `n_reps` | 1000 | replicates: the observed labelling plus `n_reps − 1` shuffles |
+| `--n-reps` | `params.n_reps` | `n_reps` | 1000 | replicates: the observed labeling plus `n_reps − 1` shuffles |
 | `--s0` | `params.s0_percentile` | `s0_percentile` | 5 | s0 of the z-score, as a percentile of the null SDs |
 | `--no-control-in-shuffle` | `params.control_in_shuffle` | `control_in_shuffle` | on | by default control and perturbed cells are shuffled together. Off keeps the control cells fixed and shuffles only the other labels. |
 | `--strata-column` | `params.strata_column` | `strata_column` | none | shuffle labels only within the levels of these columns ([below](#blocking-on-nuisance-covariates)) |
@@ -187,7 +204,7 @@ The control is exempt from both filters.
 | command line | config | Python | default | meaning |
 |---|---|---|---|---|
 | `--n-jobs` | `params.n_jobs` | `n_jobs` | -1 (all CPUs) | parallel workers. The result does not depend on it. |
-| `--low-memory` | `params.low_memory` | `low_memory` | off | keep `.X` sparse and stream it in blocks. With an h5ad path, only the cells that pass the filters are read, and `.X` must already be log-normalised. |
+| `--low-memory` | `params.low_memory` | `low_memory` | off | keep `.X` sparse and stream it in blocks. With an h5ad path, only the cells that pass the filters are read, and `.X` must already be log-normalized. |
 | `--block-size` | `params.block_size` | `block_size` | 8192 | rows per block in low-memory mode |
 
 The default mode holds each partition level's matrix in memory as a dense array, so memory grows
@@ -229,7 +246,7 @@ output:  { stats_dir: ./results/distance_stats, significance_dir: ./results/sign
 | `<significance_dir>/pval_df_<level>.tsv` | **the main result**, one file per partition level: `perturbation` and `qval_l2_sam` for every tested pair |
 | `<stats_dir>/sam_fdr_df.tsv` | per pair: `z_l2`, `z_no_s0_l2` (the z-score without s0), `null_mean_l2`, `null_std_l2`, `qval_l2_sam` |
 | `<stats_dir>/cell_counts.tsv` | per pair: `n_pert_cells` |
-| `<stats_dir>/master_df.parquet` | only with `--write-master`: `l2` for every pair and replicate (`rep` 1 is the observed labelling) |
+| `<stats_dir>/master_df.parquet` | only with `--write-master`: `l2` for every pair and replicate (`rep` 1 is the observed labeling) |
 
 Every file names the partition column as in the input. `detect_partition_column(df)` finds it in
 a file. Every file also has a column `n_cells` that always holds `full_data`. The cell counts are
@@ -265,7 +282,7 @@ pertscan run --config cfg.yaml --exclude-target-gene --exclude-genes-tsv neighbo
 ```
 
 In Python, `exclude_genes` also takes a mapping such as `{"TARGET_A": ["NEIGHBOUR_1"]}`. Both
-options apply the same mask to every shuffle as well as to the observed labelling, so the null is
+options apply the same mask to every shuffle as well as to the observed labeling, so the null is
 computed from the same statistic. Running with and without them shows which detections rest on
 the depleted genes alone.
 
@@ -296,7 +313,7 @@ On real data you cannot check whether a reported false discovery rate is the rea
 you do not know which perturbations have an effect. `pertscan.simulate` plants effects with
 exact ground truth into a pool of real control cells. Cells are assigned to arms at random, so
 every gene is null unless an effect is planted. Effects are planted by binomial thinning of raw
-counts before any normalisation, so they pass through normalisation as a real effect would.
+counts before any normalization, so they pass through normalization as a real effect would.
 
 ```python
 from pertscan import run_permutation_test
@@ -353,7 +370,7 @@ or later.
 ## Reproducibility
 
 Replicate r is shuffled with `numpy.random.default_rng(r)`, and replicate 1 is the observed
-labelling. The same input, options, `n_reps` and numpy version therefore give the same q-values,
+labeling. The same input, options, `n_reps` and numpy version therefore give the same q-values,
 up to floating-point rounding, whatever `n_jobs` is. Low-memory mode and several `--top-n` values
 sum in a different order and agree with a default run to rounding.
 
