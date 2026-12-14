@@ -29,4 +29,4 @@ __all__ = [
     "load_config",
     "compute_sam_fdr",
 ]
-__version__ = "0.1.0"
+__version__ = "0.1.1"

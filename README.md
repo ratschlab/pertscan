@@ -1,6 +1,6 @@
 # pertscan
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/ratschlab/pertscan/blob/main/LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
 [![bioRxiv](https://img.shields.io/badge/bioRxiv-10.64898%2F2026.12.09.772780-b31b1b.svg)](https://doi.org/10.64898/2026.12.09.772780)
 [![Zenodo](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25022427-1682d4.svg)](https://doi.org/10.5281/zenodo.25022427)
@@ -13,7 +13,7 @@ transcriptome. For each perturbation in each cell type, it measures how far the 
 are from the control cells on the perturbation's most responsive genes. It then calibrates that
 distance against a label-permutation null into a z-score and a permutation q-value.
 
-![The pertscan procedure](docs/pertscan_schematic.png)
+![The pertscan procedure](https://raw.githubusercontent.com/ratschlab/pertscan/main/docs/pertscan_schematic.png)
 
 *The pertscan procedure (Fig. 1a of the [paper](https://doi.org/10.64898/2026.12.09.772780)). For each perturbation k, the top m genes by a
 regularized Welch statistic form the gene set F_k, on which pertscan measures the ℓ2 distance Δ_k
@@ -336,10 +336,10 @@ change and, optionally, the fraction of its cells that respond (`penetrance`, de
 `pertscan simulate` does the same from the command line and writes the truth tables next to the
 screen.
 
-[`examples/simulate_and_score.ipynb`](examples/simulate_and_score.ipynb) walks through a whole
+[`examples/simulate_and_score.ipynb`](https://github.com/ratschlab/pertscan/blob/main/examples/simulate_and_score.ipynb) walks through a whole
 simulation. It plants effects, checks the construction, runs pertscan and scores the calls against
 the truth. It uses `examples/data/example_pool.h5ad`, 1,800 cells and 1,500 genes from the public
-PBMC 3k dataset of 10x Genomics. [`examples/make_example_pool.py`](examples/make_example_pool.py)
+PBMC 3k dataset of 10x Genomics. [`examples/make_example_pool.py`](https://github.com/ratschlab/pertscan/blob/main/examples/make_example_pool.py)
 shows how that file was made. The notebook needs Jupyter, which pertscan does not install.
 
 ## Running on a cluster
@@ -396,8 +396,8 @@ If you use pertscan, please cite:
 > representation learning for heterogeneous CRISPR screens.* bioRxiv (2026).
 > https://doi.org/10.64898/2026.12.09.772780
 
-[`CITATION.cff`](CITATION.cff) has the entry in machine-readable form.
+[`CITATION.cff`](https://github.com/ratschlab/pertscan/blob/main/CITATION.cff) has the entry in machine-readable form.
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT, see [LICENSE](https://github.com/ratschlab/pertscan/blob/main/LICENSE).
