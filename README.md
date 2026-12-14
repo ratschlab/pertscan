@@ -1,5 +1,6 @@
 # pertscan
 
+[![PyPI](https://img.shields.io/pypi/v/pertscan.svg)](https://pypi.org/project/pertscan/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/ratschlab/pertscan/blob/main/LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
 [![bioRxiv](https://img.shields.io/badge/bioRxiv-10.64898%2F2026.12.09.772780-b31b1b.svg)](https://doi.org/10.64898/2026.12.09.772780)
@@ -51,16 +52,21 @@ as effect detected (ED) or not detected (ND).*
 
 ## Installation
 
-pertscan needs Python 3.10 or later and no GPU.
+pertscan needs Python 3.10 or later and no GPU. Install it from PyPI:
+
+```bash
+pip install pertscan
+```
+
+To run the tests or work on the code, install it from a clone of this repository:
 
 ```bash
 git clone https://github.com/ratschlab/pertscan.git
 cd pertscan
-pip install -e .            # the pertscan command and Python package
-pip install -e ".[dev]"     # also pytest, to run the tests
+pip install -e ".[dev]"     # the pertscan command and Python package, plus pytest
 ```
 
-To get the exact versions pertscan was tested with, use the conda environment instead:
+To get the exact versions pertscan was tested with, use the conda environment in the clone instead:
 
 ```bash
 conda env create -f environment.yml
