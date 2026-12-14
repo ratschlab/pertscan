@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
-![bioRxiv](https://img.shields.io/badge/bioRxiv-coming%20soon-b31b1b.svg)
+[![bioRxiv](https://img.shields.io/badge/bioRxiv-10.64898%2F2026.12.09.772780-b31b1b.svg)](https://doi.org/10.64898/2026.12.09.772780)
 [![Zenodo](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25022427-1682d4.svg)](https://doi.org/10.5281/zenodo.25022427)
 
 **Authors**: Florian Hugi, Julius von Kügelgen, Yannik Collenberg, Antoine Argante,
@@ -15,7 +15,7 @@ distance against a label-permutation null into a z-score and a permutation q-val
 
 ![The pertscan procedure](docs/pertscan_schematic.png)
 
-*The pertscan procedure (Fig. 1a of the paper). For each perturbation k, the top m genes by a
+*The pertscan procedure (Fig. 1a of the [paper](https://doi.org/10.64898/2026.12.09.772780)). For each perturbation k, the top m genes by a
 regularized Welch statistic form the gene set F_k, on which pertscan measures the ℓ2 distance Δ_k
 between the means of the guide-labeled and the control cells. Permuting the guide and control
 labels, with the genes selected anew in every permutation, gives the null. Each perturbation's
@@ -393,8 +393,8 @@ and 3.12 and with the pinned numpy.
 If you use pertscan, please cite:
 
 > Hugi, F. et al. *Perturbation-specific gene prioritization improves effect detection and
-> representation learning for heterogeneous CRISPR screens.* (2026). Reference to be completed
-> when the preprint is available.
+> representation learning for heterogeneous CRISPR screens.* bioRxiv (2026).
+> https://doi.org/10.64898/2026.12.09.772780
 
 [`CITATION.cff`](CITATION.cff) has the entry in machine-readable form.
 
